@@ -139,7 +139,7 @@ mv renovate.example.json renovate.json
 - `.env.example` / `internal/infra/db/postgres_test.go` の DB 名・ユーザー名・パスワード `go_service_template`
 - `internal/telemetry/telemetry.go` の `DefaultServiceName` と `compose.o11y.yml` の `OTEL_SERVICE_NAME`（トレースの `service.name` になる）
 - `mise.toml` の Go / buf バージョン
-    proto 生成物のドリフトチェック CI は `mise.toml` の buf / task を使用するため、buf の版を workflow 側で揃える必要はない
+    proto 生成物のドリフトチェック CI は `mise.toml` の buf / task を使用するため、buf のバージョンを workflow 側で揃える必要はない
 - with-* ブランチと、テンプレート専用の workflow（`.github/workflows/sync-with-*.yml` と `guard-main.yml`）を削除する
 
 ### 5. 確認
@@ -270,7 +270,7 @@ proto の policy annotation から `protoc-gen-authz-go` が生成するのは p
 - `Greet` は `AUTH_LEVEL_AUTHENTICATED` と `greeting.read` スコープを要求する。`token_uses` は宣言しておらず、既定の `tenant_access` に従う
 
 GreetService のルート登録関数は `RoutesWithJWTSettings(greetService, settings)` → `RoutesWithVerifier(greetService, tokenVerifier)` の段階的コンストラクタで構成され、`cmd/server/main.go` が `httpapi.NewHandler` でヘルスチェックのルートと合成する（`greetService` は `application.GreetUseCases`）  
-前者は `JWTSettings{JWKSURL, Issuer, Audience}`（既定値は `DefaultJWTSettings()`、`cmd/server` はこれを環境変数で上書きする）の JWKS URL から `jwks.Cache` と `verifier.Verifier` を組み立てる本番向けの入口で、テストでは後者に verifier を差し替えて渡す  
+前者は `JWTSettings{JWKSURL, Issuer, Audience}`（既定値は `DefaultJWTSettings()`、`cmd/server` はこれを環境変数で上書きする）の JWKS URL から `jwks.Cache` と `verifier.Verifier` を組み立てる本番向けの関数で、テストでは後者に verifier を差し替えて渡す  
 既定値の定数は `internal/infra/connect/server.go` の `DefaultInternalJWKSURL` / `DefaultInternalJWTIssuer` / `DefaultInternalJWTAudience` である  
 サービスのテストも `go tool jwtgen` と同じ生成ロジック（`internal-jwt-handling/jwtgen`）を使用する
 
