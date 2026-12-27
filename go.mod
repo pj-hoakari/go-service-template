@@ -1,6 +1,6 @@
 module github.com/pj-hoakari/go-service-template
 
-go 1.27.4
+go 1.27.5
 
 tool (
 	connectrpc.com/connect/v2/cmd/protoc-gen-connect-go
@@ -15,7 +15,7 @@ require (
 	connectrpc.com/otelconnect v0.12.0
 	github.com/go-logr/logr v1.4.4
 	github.com/golang-jwt/jwt/v5 v5.4.0
-	github.com/pj-hoakari/internal-jwt-handling v0.5.1
+	github.com/pj-hoakari/internal-jwt-handling v0.6.1
 	github.com/pj-hoakari/protoc-gen-authz-go v0.4.2
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0
